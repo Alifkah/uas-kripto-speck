@@ -14,16 +14,19 @@ BETA = 3                     # rotasi kiri
 ROUNDS = 27
 
 
+# --- [ROR] Rotasi bit ke kanan (Right Rotation) ---
 def ror(x, r):
     """Right rotation (circular shift ke kanan) pada word 32 bit."""
     return ((x >> r) | (x << (WORD_BITS - r))) & MASK
 
 
+# --- [ROL] Rotasi bit ke kiri (Left Rotation) ---
 def rol(x, r):
     """Left rotation (circular shift ke kiri) pada word 32 bit."""
     return ((x << r) | (x >> (WORD_BITS - r))) & MASK
 
 
+# --- [KEY SCHEDULE] Pembangkitan 27 round key dari master key ---
 def expand_key(key_words):
     """Key schedule: dari 4 word master key menjadi 27 round key.
 
@@ -42,6 +45,7 @@ def expand_key(key_words):
     return k
 
 
+# --- [ENKRIPSI] Enkripsi satu blok 64 bit (x, y) ---
 def encrypt_block(x, y, round_keys):
     """Enkripsi satu blok 64 bit (x, y) dengan 27 round key."""
     for rk in round_keys:
@@ -50,6 +54,7 @@ def encrypt_block(x, y, round_keys):
     return x, y
 
 
+# --- [DEKRIPSI] Dekripsi satu blok 64 bit (x, y) ---
 def decrypt_block(x, y, round_keys):
     """Dekripsi satu blok 64 bit; round key dipakai terbalik."""
     for rk in reversed(round_keys):

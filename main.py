@@ -3,6 +3,7 @@
 from speck import expand_key, encrypt_block, decrypt_block
 
 
+# --- [INPUT HEX] Validasi dan konversi input heksadesimal ---
 def baca_hex(pesan, jumlah_digit):
     """Membaca string heksadesimal dan memastikan panjangnya sesuai."""
     while True:
@@ -16,6 +17,7 @@ def baca_hex(pesan, jumlah_digit):
             print("  Input mengandung karakter yang bukan heksadesimal.")
 
 
+# --- [MAIN] Alur utama program enkripsi & dekripsi ---
 def main():
     print("=== Speck 64/128 ===")
     print("Masukkan kunci 128 bit (32 digit hex), plaintext 64 bit (16 digit hex).")
